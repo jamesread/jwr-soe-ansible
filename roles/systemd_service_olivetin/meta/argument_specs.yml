@@ -5,7 +5,7 @@ argument_specs:
     options:
       systemd_service_olivetin_version:
         type: str
-        default: 3000.20.0
+        default: 3000.22.0
         description: OliveTin release to install. Renovate can bump it (see the collection README).
       systemd_service_olivetin_rpm_url:
         type: str
@@ -24,6 +24,15 @@ argument_specs:
         type: bool
         default: true
         description: Remove fragments in config.d/ that are not in config_src.
+      systemd_service_olivetin_home_owner:
+        type: str
+        default: ''
+        description:
+          - Owner of home/.ssh in the config directory, for actions that run ssh as another account.
+          - The directory is made 0700 and its files 0600. Empty leaves home/.ssh root-owned, with the modes it has in config_src.
+      systemd_service_olivetin_home_group:
+        type: str
+        description: Group of home/.ssh. Defaults to systemd_service_olivetin_home_owner.
       systemd_service_olivetin_podman_app_actions:
         type: bool
         default: true

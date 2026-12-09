@@ -33,11 +33,13 @@ To publish OliveTin itself, add a vhost to your proxy, eg
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `systemd_service_olivetin_version` | `3000.20.0` | OliveTin release to install. Renovate can bump it (see the collection README). |
+| `systemd_service_olivetin_version` | `3000.22.0` | OliveTin release to install. Renovate can bump it (see the collection README). |
 | `systemd_service_olivetin_rpm_url` | `https://github.com/OliveTin/OliveTin/releases/download/{{ systemd_service_olivetin_version }}/OliveTin_linux_{{ 'arm64' if ansible_facts['architecture'] \| default('x86_64') == 'aarch64' else 'amd64' }}.rpm` | URL of the OliveTin rpm. Defaults to the GitHub release for the version and architecture. |
 | `systemd_service_olivetin_config_dir` | `/etc/OliveTin` | OliveTin config directory. |
 | `systemd_service_olivetin_config_src` |  | Directory of OliveTin config in your playbook's files, copied to the config directory. config.yaml, and optionally config.d/, entities/, custom-webui/ and so on. Empty keeps the packaged config. |
 | `systemd_service_olivetin_config_d_prune` | `True` | Remove fragments in config.d/ that are not in config_src. |
+| `systemd_service_olivetin_home_owner` |  | Owner of home/.ssh in the config directory, for actions that run ssh as another account. The directory is made 0700 and its files 0600. Empty leaves home/.ssh root-owned, with the modes it has in config_src. |
+| `systemd_service_olivetin_home_group` | `{{ systemd_service_olivetin_home_owner }}` | Group of home/.ssh. Defaults to systemd_service_olivetin_home_owner. |
 | `systemd_service_olivetin_podman_app_actions` | `True` | Generate start, stop, restart and update actions (and a dashboard) for every podman_app app on this host, in config.d/50-podman-apps.yaml. Run this role after the podman_app roles in the same play, as it reads the podman_app_apps fact they set. |
 
 <!-- END GENERATED VARIABLES -->

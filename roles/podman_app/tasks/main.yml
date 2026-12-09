@@ -169,6 +169,20 @@
           {{ (podman_app_templated is changed or podman_app_copied is changed)
              and podman_app_reload_signal | length > 0 }}
 
+    # A network's oneshot <name>-network.service stays active after its quadlet
+    # changes, so the network would not be created as now defined (eg with a
+    # new NetworkName) and the app would fail to start on it. Re-run it.
+    - name: Recreate changed networks for {{ podman_app_name }}
+      ansible.builtin.systemd_service:
+        name: "{{ item.item }}-network.service"
+        state: restarted
+        scope: "{{ podman_app_systemd_scope }}"
+        daemon_reload: true
+      loop: "{{ podman_app_network_quadlets.results | default([]) | selectattr('changed') | list }}"
+      loop_control:
+        label: "{{ item.item }}"
+      when: not ansible_check_mode
+
     # Not a handler: this role is included several times in one play (once per
     # app), and same-named handlers would only run once, for the last app.
     - name: Restart after quadlet, config or image changes for {{ podman_app_name }}

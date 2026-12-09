@@ -144,6 +144,11 @@ proxy's tags still sees every app.
 | `podman_app_network_aliases` | `[]` | Extra names other containers can reach this one by, eg mysql. |
 | `podman_app_requires` | `[]` | Other apps this app needs, by podman_app_name (or full systemd unit names). They start first, and if they have a healthcheck, this app waits until they are healthy. |
 | `podman_app_healthcheck` | `{}` | Healthcheck. Apps that require this one wait until it is healthy. Empty for no healthcheck. |
+| `podman_app_dns` | `[]` | DNS servers for the container. |
+| `podman_app_dns_search` | `[]` | DNS search domains for the container. |
+| `podman_app_security_label_disable` | `False` | Disable SELinux label separation for the container (SecurityLabelDisable). |
+| `podman_app_stop_timeout` |  | Seconds to wait for the container to stop before killing it. Empty keeps podman's default. |
+| `podman_app_podman_args` | `[]` | Extra podman run arguments that have no quadlet key, eg --privileged. |
 | `podman_app_config_dir` |  | Host directory for config files. Empty uses ~/<name> when rootless, or /etc/<name> when rootful. |
 | `podman_app_config_mount` |  | Path in the container to mount the config directory at. Empty does not mount it. |
 | `podman_app_config_files` | `[]` | Files (or directories) to write into the config directory. |

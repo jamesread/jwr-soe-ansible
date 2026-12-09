@@ -27,11 +27,24 @@ podman_app_labels: {}
 # container name, plus any aliases.
 podman_app_networks: []
 podman_app_network_aliases: []
+# DNS servers and search domains for the container, eg to resolve LAN names.
+podman_app_dns: []
+podman_app_dns_search: []
 # Other apps (or systemd units) this app needs. They start first, and are
 # waited on until healthy if they have a healthcheck.
 podman_app_requires: []
-# {cmd, interval, timeout, retries, start_period}. Empty for no healthcheck.
+# {cmd, interval, timeout, retries, start_period, on_failure, notify}. Empty
+# for no healthcheck. notify (default true) holds the service in starting until
+# healthy, so apps that require it wait.
 podman_app_healthcheck: {}
+
+# Disable SELinux label separation, eg for host paths that cannot be relabelled.
+podman_app_security_label_disable: false
+# Seconds podman waits for the container to stop before killing it. Empty
+# keeps podman's default (10).
+podman_app_stop_timeout: ''
+# Extra `podman run` arguments with no quadlet key, eg --privileged.
+podman_app_podman_args: []
 
 # Empty uses ~/<name> when rootless, or /etc/<name> when rootful.
 podman_app_config_dir: ''

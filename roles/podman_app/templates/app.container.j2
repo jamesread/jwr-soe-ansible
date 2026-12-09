@@ -21,6 +21,12 @@ Network={{ network if network in podman_app_builtin_networks else network ~ '.ne
 {% for alias in podman_app_network_aliases %}
 NetworkAlias={{ alias }}
 {% endfor %}
+{% for server in podman_app_dns %}
+DNS={{ server }}
+{% endfor %}
+{% for domain in podman_app_dns_search %}
+DNSSearch={{ domain }}
+{% endfor %}
 {% for port in podman_app_ports %}
 PublishPort={{ port }}
 {% endfor %}
@@ -44,14 +50,25 @@ User={{ podman_app_container_user }}
 {% endif %}
 {% if podman_app_healthcheck.cmd is defined %}
 HealthCmd={{ podman_app_healthcheck.cmd }}
-{% for key in ['interval', 'timeout', 'retries', 'start_period'] if podman_app_healthcheck[key] is defined %}
+{% for key in ['interval', 'timeout', 'retries', 'start_period', 'on_failure'] if podman_app_healthcheck[key] is defined %}
 Health{{ key | replace('_', ' ') | title | replace(' ', '') }}={{ podman_app_healthcheck[key] }}
 {% endfor %}
+{% if podman_app_healthcheck.notify | default(true) | bool %}
 # Only report started once healthy, so apps that require this one wait for it.
 Notify=healthy
 {% endif %}
+{% endif %}
 {% if podman_app_exec | length > 0 %}
 Exec={{ podman_app_exec }}
+{% endif %}
+{% if podman_app_security_label_disable | bool %}
+SecurityLabelDisable=true
+{% endif %}
+{% if podman_app_stop_timeout | string | length > 0 %}
+StopTimeout={{ podman_app_stop_timeout }}
+{% endif %}
+{% if podman_app_podman_args | length > 0 %}
+PodmanArgs={{ podman_app_podman_args | join(' ') }}
 {% endif %}
 {% if podman_app_quadlet_extra | length > 0 %}
 {{ podman_app_quadlet_extra }}

@@ -26,17 +26,41 @@
     - "{{ systemd_service_olivetin_config_dir }}"
     - "{{ systemd_service_olivetin_config_dir }}/config.d"
 
+# File by file rather than one directory copy, so home/.ssh gets its owner and
+# 0700/0600 modes in the same step (ssh refuses keys and known_hosts that are
+# readable by others), and runs stay idempotent.
 - name: Install config
-  ansible.builtin.copy:
-    src: "{{ systemd_service_olivetin_config_src }}/"
-    dest: "{{ systemd_service_olivetin_config_dir }}/"
-    owner: root
-    group: root
-    mode: preserve
-    directory_mode: '0755'
-  become: true
   when: systemd_service_olivetin_config_src | length > 0
-  notify: Restart OliveTin
+  vars:
+    systemd_service_olivetin_tree: "{{ query('community.general.filetree', systemd_service_olivetin_config_src) }}"
+    systemd_service_olivetin_ssh: >-
+      {{ systemd_service_olivetin_home_owner | length > 0
+         and (item.path == 'home/.ssh' or item.path.startswith('home/.ssh/')) }}
+  block:
+    - name: Create config subdirectories
+      ansible.builtin.file:
+        path: "{{ systemd_service_olivetin_config_dir }}/{{ item.path }}"
+        state: directory
+        owner: "{{ systemd_service_olivetin_home_owner if systemd_service_olivetin_ssh else 'root' }}"
+        group: "{{ systemd_service_olivetin_home_group if systemd_service_olivetin_ssh else 'root' }}"
+        mode: "{{ '0700' if systemd_service_olivetin_ssh else '0755' }}"
+      become: true
+      loop: "{{ systemd_service_olivetin_tree | selectattr('state', 'eq', 'directory') | list }}"
+      loop_control:
+        label: "{{ item.path }}"
+
+    - name: Install config files
+      ansible.builtin.copy:
+        src: "{{ item.src }}"
+        dest: "{{ systemd_service_olivetin_config_dir }}/{{ item.path }}"
+        owner: "{{ systemd_service_olivetin_home_owner if systemd_service_olivetin_ssh else 'root' }}"
+        group: "{{ systemd_service_olivetin_home_group if systemd_service_olivetin_ssh else 'root' }}"
+        mode: "{{ '0600' if systemd_service_olivetin_ssh else 'preserve' }}"
+      become: true
+      loop: "{{ systemd_service_olivetin_tree | selectattr('state', 'eq', 'file') | list }}"
+      loop_control:
+        label: "{{ item.path }}"
+      notify: Restart OliveTin
 
 - name: Remove stale config.d fragments
   when:

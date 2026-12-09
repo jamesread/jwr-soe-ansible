@@ -107,6 +107,39 @@ argument_specs:
           start_period:
             type: str
             description: Grace period after start, eg 30s.
+          on_failure:
+            type: str
+            choices: [none, kill, restart, stop]
+            description: Action when the container becomes unhealthy (HealthOnFailure).
+          notify:
+            type: bool
+            default: true
+            description:
+              - Report the service started only once healthy (Notify=healthy), so apps that require this one wait for it.
+              - Turn off for apps that can take hours to become healthy, eg during a migration, so starting them does not block.
+      podman_app_dns:
+        type: list
+        elements: str
+        default: []
+        description: DNS servers for the container.
+      podman_app_dns_search:
+        type: list
+        elements: str
+        default: []
+        description: DNS search domains for the container.
+      podman_app_security_label_disable:
+        type: bool
+        default: false
+        description: Disable SELinux label separation for the container (SecurityLabelDisable).
+      podman_app_stop_timeout:
+        type: str
+        default: ''
+        description: Seconds to wait for the container to stop before killing it. Empty keeps podman's default.
+      podman_app_podman_args:
+        type: list
+        elements: str
+        default: []
+        description: Extra podman run arguments that have no quadlet key, eg --privileged.
       podman_app_config_dir:
         type: str
         default: ''
