@@ -33,6 +33,12 @@
     state: started
     ports:
       - 9558:9558
+    # Unit states come from systemd over D-Bus. SELinux blocks container_t
+    # from connecting to the host's bus socket, so label separation is off.
+    volumes:
+      - /run/dbus/system_bus_socket:/var/run/dbus/system_bus_socket:ro
+    security_opt:
+      - label=disable
   tags: systemd-exporter
 
 - name: Firewall rule - systemd-exporter
