@@ -1,6 +1,17 @@
-# jamesread.soe Ansible Collection (jwr-soe-ansible)
+<div align = "center">
+  <img alt = "project logo" src = "logo.svg" width = "128" />
+  <h1>jamesread.soe Ansible Collection</h1>
 
-An Ansible [collection](https://docs.ansible.com/ansible/latest/user_guide/collections_using.html) of roles for [James Read's](http://jread.com/) (JWR) [Standard Operating Environment](https://en.wikipedia.org/wiki/Standard_Operating_Environment) (SOE).
+  An Ansible [collection](https://docs.ansible.com/ansible/latest/user_guide/collections_using.html) of roles for [James Read's](http://jread.com/) (JWR) [Standard Operating Environment](https://en.wikipedia.org/wiki/Standard_Operating_Environment) (SOE).
+
+[![Maturity Badge](https://img.shields.io/badge/maturity-Stable-green)](#none)
+[![Ansible Galaxy](https://img.shields.io/badge/galaxy-jamesread.soe-blue?logo=ansible)](https://galaxy.ansible.com/jamesread/soe)
+[![GitHub Release](https://img.shields.io/github/v/release/jamesread/jwr-soe-ansible)](https://github.com/jamesread/jwr-soe-ansible/releases)
+[![License](https://img.shields.io/github/license/jamesread/jwr-soe-ansible)](LICENSE)
+
+[![Semantic Release](https://github.com/jamesread/jwr-soe-ansible/actions/workflows/semantic-release.yml/badge.svg)](https://github.com/jamesread/jwr-soe-ansible/actions/workflows/semantic-release.yml)
+
+</div>
 
 This is published on Ansible Galaxy as [jamesread.soe](https://galaxy.ansible.com/jamesread/soe).
 
